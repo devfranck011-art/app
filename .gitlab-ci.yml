@@ -35,6 +35,7 @@ bandit_scan:
   stage: security
   image: python:3.11
   before_script:
+    - pip install -r requirements.txt
     - pip install bandit
   script:
     - bandit -r app run.py
