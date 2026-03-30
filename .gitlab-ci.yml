@@ -7,10 +7,12 @@ stages:
 
 variables:
   IMAGE_NAME: "urbanhub-park"
+  PYTHONPATH: "$CI_PROJECT_DIR"  # ← permet à Python de trouver 'app'
 
 before_script:
   - python --version
 
+# -------------------- TEST --------------------
 test_app:
   stage: test
   image: python:3.11
@@ -23,6 +25,7 @@ test_app:
       - .pytest_cache/
     expire_in: 1 hour
 
+# -------------------- LINT --------------------
 lint_code:
   stage: quality
   image: python:3.11
@@ -31,6 +34,7 @@ lint_code:
   script:
     - flake8 .
 
+# -------------------- SECURITY --------------------
 bandit_scan:
   stage: security
   image: python:3.11
@@ -40,6 +44,7 @@ bandit_scan:
   script:
     - bandit -r app run.py
 
+# -------------------- DOCKER BUILD --------------------
 docker_build:
   stage: build
   image: docker:latest
@@ -50,6 +55,7 @@ docker_build:
   only:
     - main
 
+# -------------------- DEPLOY --------------------
 deploy_app:
   stage: deploy
   image: alpine:latest
