@@ -14,7 +14,7 @@ def test_health():
 
     response = client.get("/health")
     assert response.status_code == 200
-    assert response.json["status"] == "ok"
+    assert response.get_json()["status"] == "ok"
 
 def test_spots():
     app = create_app()
@@ -22,5 +22,5 @@ def test_spots():
 
     response = client.get("/spots")
     assert response.status_code == 200
-    assert isinstance(response.json, list)
-    assert len(response.json) > 0
+    assert isinstance(response.get_json(), list)
+    assert len(response.get_json()) > 0
