@@ -8,7 +8,7 @@ def home():
     <h1>UrbanHub Park</h1>
     <p>Module de gestion des places de stationnement</p>
     <ul>
-        <li><a href='/health'>Health Check</a></li>
+        <li><a href='/health'>Health Check good</a></li>
         <li><a href='/spots'>Parking Spots API</a></li>
     </ul>
     """
